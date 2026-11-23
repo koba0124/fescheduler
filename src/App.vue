@@ -562,6 +562,24 @@ const withCloseMenu = (fn) => {
               : `過去のイベントを表示（${hiddenEventCount}件）`
           }}
         </button>
+        <!-- お知らせ（周知が済んだら削除してよい） -->
+        <div
+          class="mt-8 flex items-start gap-3 bg-rose-50 border border-rose-200 rounded-xl p-4 text-sm text-gray-700"
+        >
+          <Swords class="w-5 h-5 text-rose-600 flex-none mt-0.5" />
+          <div>
+            <b class="text-rose-700">【決戦モード】を追加しました。</b><br />
+            チケット発売当日に、計画した公演が取れたかを記録できます。取れなかった公演は、別の時間の回を候補として表示します。<br />
+            詳しくは右上の
+            <a
+              href="https://note.com/asami_konno/n/naa04f372012a"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-indigo-600 hover:underline"
+              >ヘルプ</a
+            >をご覧ください。
+          </div>
+        </div>
         <h2 class="text-xl font-bold text-gray-800 mt-10 mb-6">注意事項</h2>
         <div class="grid gap-4 md:grid-cols-1">
           このアプリは個人で作成されたものであり、イベントの主催者とは一切関係ありません。<br />
