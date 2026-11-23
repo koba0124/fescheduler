@@ -46,7 +46,14 @@ function exportToTypeScript() {
       schedules: []
     };
 
-    manifestObj[key] = { title: row.title };
+    // festival … 同じフェスの別日程をまとめるキー（例: saienfes16）。決戦モードで別の日の代わりの候補を探すのに使う
+    // day      … フェス内での日目（1, 2, 3 …）
+    // どちらも Events シートに列が無い・空欄なら出力しない
+    manifestObj[key] = {
+      title: row.title,
+      festival: row.festival || undefined,
+      day: row.day ? Number(row.day) : undefined
+    };
   });
 
   // ステージデータの割り当て
@@ -75,7 +82,14 @@ function exportToTypeScript() {
         startTime: row.startTime,
         endTime: row.endTime,
         color: row.color,
-        fee: row.fee
+        fee: row.fee,
+        // showKey … 「同じ公演の別の回」の判定キー（任意）。空欄なら title を正規化して判定する。
+        // 表記ゆれ・別名などで title が一致しない回だけ、同じ値を入れておく
+        showKey: row.showKey || undefined,
+        // note … 注記（任意）。計画モードでのみ表示される
+        note: row.note || undefined,
+        // soldOut … 売り切れ（チェックボックス推奨。表示値が "TRUE" のときだけ出力）
+        soldOut: String(row.soldOut).toUpperCase() === 'TRUE' ? true : undefined
       });
     }
   });
@@ -87,7 +101,7 @@ function exportToTypeScript() {
   const manifestJson = JSON.stringify(manifestObj, null, 2);
   files['manifest.ts'] =
     '// イベント一覧画面で使う軽量な目次。\n' +
-    '// 重い本体データ（ステージ・タイムテーブル）は読み込まず、タイトルのみ保持する。\n' +
+    '// 重い本体データ（ステージ・タイムテーブル）は読み込まず、タイトル・フェス単位のまとまり・日目のみ保持する。\n' +
     '// ★このファイルはスプレッドシートから自動生成されます。手動編集は次回の出力で上書きされるので注意。\n' +
     `export const EVENTS_MANIFEST = ${manifestJson};\n`;
 

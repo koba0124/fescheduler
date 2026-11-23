@@ -22,7 +22,16 @@ import {
   HelpCircle,
   Minimize,
   Maximize,
+  Swords,
+  NotebookPen,
+  CircleCheck,
+  CircleX,
+  Hourglass,
 } from "lucide-vue-next";
+import { useBattle } from "./lib/useBattle";
+import { isSoldOut } from "./lib/schedule";
+import BattleEventCard from "./components/BattleEventCard.vue";
+import BattleSummary from "./components/BattleSummary.vue";
 
 // ==========================================
 // データ・設定定義セクション
@@ -100,6 +109,43 @@ watch(
   },
   { immediate: true },
 );
+
+// --- 決戦モード ---
+const {
+  isBattleMode,
+  setMode,
+  statusOf,
+  setStatus,
+  resetBattle,
+  battleEvents,
+  securedSchedules,
+  summary: battleSummary,
+  securedConflictsOf,
+  isBattleBlocked,
+  alternativesFor,
+  alternativeIds,
+  secureAlternative,
+  applyToPlan,
+  undoApplyToPlan,
+  planBackup,
+} = useBattle({ eventId, eventData, favorites, isSharedMode });
+
+// グリッドでタップした公演（決戦モードの結果入力シートに表示）
+const battleSheetEventId = ref(null);
+const battleSheetEvent = computed(() =>
+  battleSheetEventId.value === null
+    ? null
+    : (eventData.value?.schedules.find(
+        (s) => s.id === battleSheetEventId.value,
+      ) ?? null),
+);
+watch(eventId, () => (battleSheetEventId.value = null));
+
+const confirmResetBattle = () => {
+  if (confirm("このイベント（この日）の決戦の結果をすべて消しますか？")) {
+    resetBattle();
+  }
+};
 
 const startHour = computed(() => eventData.value?.startHour ?? 10);
 const endHour = computed(() => eventData.value?.endHour ?? 21);
@@ -302,9 +348,15 @@ const totalFee = computed(() => {
   }, 0);
 });
 
+// 時間帯の帯・列のグレーアウトの基準にする公演
+// 計画モードでは計画（お気に入り）、決戦モードでは確保できた公演
+const activeSelectedEvents = computed(() =>
+  isBattleMode.value ? securedSchedules.value : favoriteEvents.value,
+);
+
 const blockedBandsEvents = computed(() => {
   if (!eventData.value) return [];
-  return favoriteEvents.value.filter((fav) => {
+  return activeSelectedEvents.value.filter((fav) => {
     const stageInfo = eventData.value.stages.find((s) => s.id === fav.stageId);
     // allowOverlapが設定されているステージのイベントは帯を出さない
     return !stageInfo?.allowOverlap;
@@ -313,10 +365,49 @@ const blockedBandsEvents = computed(() => {
 
 const displayedEvents = computed(() => {
   if (!eventData.value) return [];
-  return showOnlyFavorites.value
-    ? favoriteEvents.value
-    : eventData.value.schedules;
+  if (!showOnlyFavorites.value) return eventData.value.schedules;
+  if (isBattleMode.value) {
+    // 決戦モードの「Myのみ」：計画・確保・落選に加え、代わりの候補も出す
+    const ids = new Set(battleEvents.value.map((e) => e.id));
+    return eventData.value.schedules.filter(
+      (e) => ids.has(e.id) || alternativeIds.value.has(e.id),
+    );
+  }
+  return favoriteEvents.value;
 });
+
+// 計画モードでも「確保済みかどうか」を見分けられるように（共有表示中は自分の結果を出さない）
+const isSecured = (id) =>
+  !isSharedMode.value && statusOf(id) === "secured";
+
+const handleEventClick = (event) => {
+  if (isBattleMode.value) {
+    battleSheetEventId.value = event.id;
+    return;
+  }
+  if (!isBlocked(event)) toggleFavorite(event.id);
+};
+
+// 売り切れの公演：灰色にするが、確保できている人もいるのでクリックは可能
+const SOLD_OUT_CELL_CLASS =
+  "z-0 grayscale opacity-60 border-l-4 border-gray-300 cursor-pointer hover:opacity-90";
+
+// グリッドの公演セルの見た目（決戦モード）
+const battleCellClass = (event) => {
+  const status = statusOf(event.id);
+  if (status === "secured")
+    return "z-10 ring-2 ring-emerald-500 shadow-md bg-emerald-50 border-emerald-500 cursor-pointer";
+  if (status === "failed")
+    return "z-10 ring-2 ring-rose-400 bg-rose-50 border-rose-300 opacity-70 cursor-pointer";
+  if (status === "pending")
+    return "z-10 ring-2 ring-amber-400 shadow-md bg-amber-50 border-amber-400 cursor-pointer";
+  if (alternativeIds.value.has(event.id))
+    return "z-10 outline-2 outline-dashed outline-amber-500 outline-offset-1 shadow-md border-l-4 cursor-pointer";
+  if (isBattleBlocked(event))
+    return "z-0 opacity-40 grayscale bg-gray-200 border-gray-300 cursor-pointer";
+  if (isSoldOut(event)) return SOLD_OUT_CELL_CLASS;
+  return "shadow-sm border-l-4 opacity-90 hover:opacity-100 hover:z-20 cursor-pointer";
+};
 
 const sortedFavorites = computed(() => {
   return [...favoriteEvents.value].sort(
@@ -341,7 +432,7 @@ const isStageBlocked = (stageId) => {
   if (stageInfo?.allowMultiple) return false;
   // allowOverlap が設定されているステージは縦の列のグレーアウトもしない
   if (stageInfo?.allowOverlap) return false;
-  return favoriteEvents.value.some((f) => f.stageId === stageId);
+  return activeSelectedEvents.value.some((f) => f.stageId === stageId);
 };
 
 const isBlocked = (targetEvent) => {
@@ -560,6 +651,27 @@ const withCloseMenu = (fn) => {
 
             <!-- PC用メニュー (md以上で表示) -->
             <div class="hidden md:flex items-center gap-2">
+              <!-- 計画 / 決戦 モード切替（共有表示中は計画のみ） -->
+              <div
+                v-if="!isSharedMode"
+                class="flex bg-gray-100 rounded-lg p-1 mr-1"
+              >
+                <button
+                  @click="setMode('plan')"
+                  :class="`flex items-center gap-1 px-2.5 py-1 rounded-md text-sm font-bold transition-all ${!isBattleMode ? 'bg-white shadow-sm text-indigo-600' : 'text-gray-400'}`"
+                  title="理想のタイムテーブルを組む"
+                >
+                  <NotebookPen class="w-4 h-4" />計画
+                </button>
+                <button
+                  @click="setMode('battle')"
+                  :class="`flex items-center gap-1 px-2.5 py-1 rounded-md text-sm font-bold transition-all ${isBattleMode ? 'bg-rose-600 shadow-sm text-white' : 'text-gray-400'}`"
+                  title="チケットが取れたかを記録する"
+                >
+                  <Swords class="w-4 h-4" />決戦
+                </button>
+              </div>
+
               <div class="flex bg-gray-100 rounded-lg p-1 mr-1">
                 <button
                   @click="viewMode = 'grid'"
@@ -577,8 +689,8 @@ const withCloseMenu = (fn) => {
                 </button>
               </div>
 
-              <!-- 共有モード時はシェアボタンなどを隠す（または無効化） -->
-              <template v-if="!isSharedMode">
+              <!-- 共有モード時・決戦モード時はシェアボタンを隠す（共有するのは計画） -->
+              <template v-if="!isSharedMode && !isBattleMode">
                 <button
                   @click="handleCopyLink"
                   :class="`flex items-center justify-center w-9 h-9 rounded-full text-sm font-bold transition-all border ${copied ? 'bg-green-100 text-green-700 border-green-200' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`"
@@ -643,6 +755,33 @@ const withCloseMenu = (fn) => {
             >
               <Menu class="w-6 h-6" />
             </button>
+          </div>
+          <!-- スマホでもモードが一目で分かるように、ヘッダー直下に切替を常時表示 -->
+          <div
+            v-if="!isSharedMode"
+            class="md:hidden flex border-t border-gray-100 text-sm font-bold"
+          >
+            <button
+              @click="setMode('plan')"
+              :class="`flex-1 flex items-center justify-center gap-1 py-1.5 transition-colors ${!isBattleMode ? 'text-indigo-600 bg-indigo-50' : 'text-gray-400'}`"
+            >
+              <NotebookPen class="w-4 h-4" />計画モード
+            </button>
+            <button
+              @click="setMode('battle')"
+              :class="`flex-1 flex items-center justify-center gap-1 py-1.5 transition-colors ${isBattleMode ? 'text-white bg-rose-600' : 'text-gray-400'}`"
+            >
+              <Swords class="w-4 h-4" />決戦モード
+            </button>
+          </div>
+          <div
+            v-if="isBattleMode && viewMode === 'grid'"
+            class="bg-rose-50 text-rose-700 text-xs font-bold px-4 py-1 text-center border-t border-rose-100"
+          >
+            公演をタップして結果を記録
+            <span class="hidden sm:inline"
+              >／点線の枠は「取れなかった公演」の代わりの候補</span
+            >
           </div>
         </header>
 
@@ -796,8 +935,8 @@ const withCloseMenu = (fn) => {
                   </div>
                 </div>
 
-                <!-- セクション: シェア -->
-                <div v-if="!isSharedMode">
+                <!-- セクション: シェア（共有するのは計画なので、決戦モード中は隠す） -->
+                <div v-if="!isSharedMode && !isBattleMode">
                   <h3
                     class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"
                   >
@@ -849,12 +988,104 @@ const withCloseMenu = (fn) => {
           </div>
         </transition>
 
+        <!-- 決戦モード：グリッドでタップした公演の結果入力シート -->
+        <transition
+          enter-active-class="transition duration-200 ease-out"
+          enter-from-class="opacity-0"
+          enter-to-class="opacity-100"
+          leave-active-class="transition duration-150 ease-in"
+          leave-from-class="opacity-100"
+          leave-to-class="opacity-0"
+        >
+          <div
+            v-if="isBattleMode && battleSheetEvent"
+            class="fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center"
+            @click="battleSheetEventId = null"
+          >
+            <div
+              class="w-full sm:max-w-lg max-h-[85vh] overflow-y-auto bg-gray-50 rounded-t-2xl sm:rounded-2xl shadow-2xl p-3"
+              @click.stop
+            >
+              <div class="flex justify-end">
+                <button
+                  @click="battleSheetEventId = null"
+                  class="p-1.5 text-gray-500 hover:bg-gray-200 rounded-full"
+                >
+                  <X class="w-5 h-5" />
+                </button>
+              </div>
+              <BattleEventCard
+                :event="battleSheetEvent"
+                :stage-name="getStageName(battleSheetEvent.stageId)"
+                :status="statusOf(battleSheetEvent.id)"
+                :in-plan="favorites.includes(battleSheetEvent.id)"
+                :secured-conflicts="securedConflictsOf(battleSheetEvent)"
+                :alternatives="
+                  statusOf(battleSheetEvent.id) === 'failed'
+                    ? alternativesFor(battleSheetEvent)
+                    : null
+                "
+                @set-status="(s) => setStatus(battleSheetEvent.id, s)"
+                @secure="secureAlternative"
+              />
+            </div>
+          </div>
+        </transition>
+
         <!-- Content Area -->
         <div
           v-if="viewMode === 'list'"
           class="flex-1 overflow-y-auto bg-gray-50 p-4"
         >
-          <div class="max-w-2xl mx-auto">
+          <!-- 決戦モードのリスト -->
+          <div v-if="isBattleMode" class="max-w-2xl mx-auto">
+            <h2
+              class="text-xl font-bold flex items-center gap-2 text-gray-800 mb-4"
+            >
+              <Swords class="w-6 h-6 text-rose-600" />決戦モード
+            </h2>
+            <BattleSummary
+              :summary="battleSummary"
+              :can-undo="!!planBackup"
+              @apply="applyToPlan"
+              @undo="undoApplyToPlan"
+              @reset="confirmResetBattle"
+            />
+            <div
+              v-if="battleEvents.length === 0"
+              class="text-center py-20 bg-white rounded-2xl shadow-sm border border-gray-100"
+            >
+              <p class="text-gray-500 font-medium mb-4">
+                計画が登録されていません
+              </p>
+              <button
+                @click="setMode('plan')"
+                class="text-indigo-600 font-bold hover:underline"
+              >
+                計画モードで予定を組む
+              </button>
+            </div>
+            <div v-else class="space-y-4">
+              <BattleEventCard
+                v-for="event in battleEvents"
+                :key="event.id"
+                :event="event"
+                :stage-name="getStageName(event.stageId)"
+                :status="statusOf(event.id)"
+                :in-plan="favorites.includes(event.id)"
+                :secured-conflicts="securedConflictsOf(event)"
+                :alternatives="
+                  statusOf(event.id) === 'failed'
+                    ? alternativesFor(event)
+                    : null
+                "
+                @set-status="(s) => setStatus(event.id, s)"
+                @secure="secureAlternative"
+              />
+            </div>
+          </div>
+
+          <div v-else class="max-w-2xl mx-auto">
             <div class="flex justify-between items-end mb-6">
               <h2
                 class="text-xl font-bold flex items-center gap-2 text-gray-800 mb-0"
@@ -904,10 +1135,22 @@ const withCloseMenu = (fn) => {
                     class="text-indigo-600 font-bold font-mono bg-indigo-50 px-2 py-1 rounded text-sm"
                     >{{ event.startTime }} - {{ event.endTime }}</span
                   >
-                  <span
-                    class="text-gray-500 text-xs font-bold bg-gray-100 px-2 py-1 rounded-full"
-                    >{{ getStageName(event.stageId) }}</span
-                  >
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      v-if="isSecured(event.id)"
+                      class="inline-flex items-center gap-0.5 text-[10px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full"
+                      ><CircleCheck class="w-3 h-3" />確保済</span
+                    >
+                    <span
+                      v-else-if="!isSharedMode"
+                      class="text-[10px] font-bold text-pink-600 bg-pink-50 px-1.5 py-0.5 rounded-full"
+                      >計画</span
+                    >
+                    <span
+                      class="text-gray-500 text-xs font-bold bg-gray-100 px-2 py-1 rounded-full"
+                      >{{ getStageName(event.stageId) }}</span
+                    >
+                  </div>
                 </div>
                 <h3 class="text-lg font-bold text-gray-800 mb-1">
                   {{ event.title }}
@@ -915,6 +1158,17 @@ const withCloseMenu = (fn) => {
 
                 <div class="flex flex-col gap-1.5">
                   <p class="text-gray-600 text-sm">{{ event.artist }}</p>
+                  <p
+                    v-if="event.note"
+                    class="text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded px-2 py-1 w-max max-w-full"
+                  >
+                    ※{{ event.note }}
+                  </p>
+                  <span
+                    v-if="isSoldOut(event)"
+                    class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-gray-600 text-white w-max"
+                    >売切</span
+                  >
                   <!-- 参加費が設定されている場合のみ表示 -->
                   <span
                     v-if="
@@ -1083,15 +1337,21 @@ const withCloseMenu = (fn) => {
                           (e) => e.stageId === stage.id,
                         )"
                         :key="event.id"
-                        @click="!isBlocked(event) && toggleFavorite(event.id)"
+                        @click="handleEventClick(event)"
                         :class="[
                           'absolute inset-x-1 rounded-md flex flex-col justify-start transition-all overflow-hidden',
                           isNarrowMode ? 'p-1 text-[10px]' : 'p-2 text-xs',
                           event.color,
-                          favorites.includes(event.id)
-                            ? 'z-10 ring-2 ring-pink-500 shadow-md bg-pink-100 border-pink-500'
+                          isBattleMode
+                            ? battleCellClass(event)
+                            : favorites.includes(event.id)
+                            ? isSecured(event.id)
+                              ? 'z-10 ring-2 ring-emerald-500 shadow-md bg-emerald-50 border-emerald-500'
+                              : 'z-10 ring-2 ring-pink-500 shadow-md bg-pink-100 border-pink-500'
                             : isBlocked(event)
                               ? 'z-0 opacity-40 grayscale pointer-events-none bg-gray-200 border-gray-300'
+                              : isSoldOut(event)
+                                ? SOLD_OUT_CELL_CLASS
                               : isSharedMode // 共有モード時はカーソルを変更
                                 ? 'shadow-sm border-l-4 opacity-90 cursor-default'
                                 : 'shadow-sm border-l-4 opacity-90 hover:opacity-100 hover:z-20 cursor-pointer',
@@ -1106,16 +1366,52 @@ const withCloseMenu = (fn) => {
                           :class="isNarrowMode ? 'mb-0' : 'mb-0.5'"
                         >
                           <span class="line-clamp-2">{{ event.title }}</span>
-                          <Heart
-                            v-if="favorites.includes(event.id)"
-                            class="w-3.5 h-3.5 fill-pink-500 text-pink-500 flex-shrink-0 ml-0.5"
-                          />
+                          <template v-if="isBattleMode">
+                            <CircleCheck
+                              v-if="statusOf(event.id) === 'secured'"
+                              class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 ml-0.5"
+                            />
+                            <CircleX
+                              v-else-if="statusOf(event.id) === 'failed'"
+                              class="w-3.5 h-3.5 text-rose-500 flex-shrink-0 ml-0.5"
+                            />
+                            <Hourglass
+                              v-else-if="statusOf(event.id) === 'pending'"
+                              class="w-3.5 h-3.5 text-amber-600 flex-shrink-0 ml-0.5"
+                            />
+                          </template>
+                          <template v-else-if="favorites.includes(event.id)">
+                            <CircleCheck
+                              v-if="isSecured(event.id)"
+                              class="w-3.5 h-3.5 text-white bg-emerald-600 rounded-full flex-shrink-0 ml-0.5"
+                            />
+                            <Heart
+                              v-else
+                              class="w-3.5 h-3.5 fill-pink-500 text-pink-500 flex-shrink-0 ml-0.5"
+                            />
+                          </template>
                         </div>
                         <div
                           class="truncate pointer-events-none"
                           :class="isNarrowMode ? 'mb-0' : 'mb-0.5'"
                         >
                           {{ event.artist }}
+                        </div>
+                        <div
+                          v-if="isSoldOut(event)"
+                          class="pointer-events-none"
+                        >
+                          <span
+                            class="inline-block px-1 rounded bg-gray-600 text-white text-[9px] font-bold leading-4"
+                            >売切</span
+                          >
+                        </div>
+                        <!-- 注記は計画モードのみ表示 -->
+                        <div
+                          v-if="!isBattleMode && event.note"
+                          class="pointer-events-none text-[9px] leading-tight text-gray-600 line-clamp-2"
+                        >
+                          ※{{ event.note }}
                         </div>
                         <div
                           v-if="!isNarrowMode"
