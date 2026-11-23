@@ -28,6 +28,8 @@ import {
   CircleCheck,
   CircleX,
   Hourglass,
+  ClipboardCheck,
+  Undo2,
 } from "lucide-vue-next";
 import { useBattle } from "./lib/useBattle";
 import { isSoldOut } from "./lib/schedule";
@@ -1480,6 +1482,50 @@ const withCloseMenu = (fn) => {
             </div>
           </div>
         </div>
+
+        <!-- 決戦モード（カレンダー表示）のフッター：進捗と「結果を計画に反映」 -->
+        <footer
+          v-if="isBattleMode && viewMode === 'grid'"
+          class="flex-none bg-white border-t border-gray-200 shadow-[0_-2px_6px_rgba(0,0,0,0.04)] px-3 py-2 flex items-center gap-2 z-40"
+        >
+          <div class="flex items-center gap-1.5 text-xs font-bold min-w-0">
+            <span class="text-gray-500 hidden sm:inline">計画の確保</span>
+            <span class="text-gray-800 text-sm"
+              >{{ battleSummary.securedInPlan
+              }}<span class="text-gray-400">/{{ battleSummary.planCount }}</span></span
+            >
+            <span
+              class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700"
+              >確保 {{ battleSummary.securedTotal }}</span
+            >
+            <span class="px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-600"
+              >落選 {{ battleSummary.failed }}</span
+            >
+            <span
+              class="hidden sm:inline px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700"
+              >未確定 {{ battleSummary.pending }}</span
+            >
+          </div>
+          <div class="ml-auto flex items-center gap-1.5 flex-none">
+            <button
+              v-if="planBackup"
+              @click="undoApplyToPlan"
+              class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
+              title="反映前の計画に戻す"
+            >
+              <Undo2 class="w-4 h-4" /><span class="hidden sm:inline"
+                >反映前に戻す</span
+              >
+            </button>
+            <button
+              @click="applyToPlan"
+              class="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm"
+              title="確保した公演＋まだ結果のない計画（確保と被らないもの）で計画を上書きします"
+            >
+              <ClipboardCheck class="w-4 h-4" />結果を計画に反映
+            </button>
+          </div>
+        </footer>
       </template>
     </template>
   </div>
