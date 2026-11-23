@@ -157,6 +157,17 @@ const battleSheetEvent = computed(() =>
 );
 watch(eventId, () => (battleSheetEventId.value = null));
 
+// 決戦モードへの切替。初めて使うときだけ、おすすめのリスト表示で開く
+// （計画を上から順にチェックしていく使い方が基本なので）
+const BATTLE_INTRO_KEY = "fescheduler_battle_intro_seen";
+const switchToBattle = () => {
+  if (!localStorage.getItem(BATTLE_INTRO_KEY)) {
+    localStorage.setItem(BATTLE_INTRO_KEY, "1");
+    viewMode.value = "list";
+  }
+  setMode("battle");
+};
+
 const confirmResetBattle = () => {
   if (confirm("このイベント（この日）の決戦の結果をすべて消しますか？")) {
     resetBattle();
@@ -713,7 +724,7 @@ const withCloseMenu = (fn) => {
                   <NotebookPen class="w-4 h-4" />計画
                 </button>
                 <button
-                  @click="setMode('battle')"
+                  @click="switchToBattle"
                   :class="`flex items-center gap-1 px-2.5 py-1 rounded-md text-sm font-bold transition-all ${isBattleMode ? 'bg-rose-600 shadow-sm text-white' : 'text-gray-400'}`"
                   title="チケットが取れたかを記録する"
                 >
@@ -817,7 +828,7 @@ const withCloseMenu = (fn) => {
               <NotebookPen class="w-4 h-4" />計画モード
             </button>
             <button
-              @click="setMode('battle')"
+              @click="switchToBattle"
               :class="`flex-1 flex items-center justify-center gap-1 py-1.5 transition-colors ${isBattleMode ? 'text-white bg-rose-600' : 'text-gray-400'}`"
             >
               <Swords class="w-4 h-4" />決戦モード
@@ -831,6 +842,15 @@ const withCloseMenu = (fn) => {
             <span class="hidden sm:inline"
               >／点線の枠は「取れなかった公演」の代わりの候補</span
             >
+            <div class="font-normal text-rose-600/90">
+              計画が決まっているなら
+              <button
+                @click="viewMode = 'list'"
+                class="font-bold underline underline-offset-2 hover:text-rose-800"
+              >
+                リスト表示</button
+              >がおすすめ
+            </div>
           </div>
         </header>
 

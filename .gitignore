@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 元資料・作業用ファイル（公式PDF・マスタデータ作成用のTSV・バックアップ）
+*.pdf
+*.zip
+import/
