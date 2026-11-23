@@ -12,6 +12,7 @@ import {
   Grid,
   MapPin,
   ChevronRight,
+  ChevronDown,
   Home,
   EyeOff,
   LogIn,
@@ -57,6 +58,19 @@ const currentView = computed(() => {
   if (eventExists(eventId.value)) return "timetable";
   return "404";
 });
+
+// --- イベント一覧 ---
+// manifest の並び順（新しい順）のまま、先頭の数件だけ表示して残りは折りたたむ
+const RECENT_EVENT_COUNT = 6;
+const eventList = Object.entries(EVENTS_MANIFEST).map(([key, data]) => ({
+  key,
+  ...data,
+}));
+const showAllEvents = ref(false);
+const visibleEventList = computed(() =>
+  showAllEvents.value ? eventList : eventList.slice(0, RECENT_EVENT_COUNT),
+);
+const hiddenEventCount = eventList.length - RECENT_EVENT_COUNT;
 
 const updateHash = () => {
   currentHash.value = window.location.hash;
@@ -487,7 +501,7 @@ const withCloseMenu = (fn) => {
     <!-- ========================================== -->
     <div
       v-if="currentView === 'list'"
-      class="min-h-screen bg-gray-50 flex flex-col w-full"
+      class="flex-1 overflow-y-auto bg-gray-50 flex flex-col w-full"
     >
       <header
         class="bg-white border-b border-gray-200 py-4 px-6 shadow-sm flex items-center justify-between"
@@ -510,9 +524,9 @@ const withCloseMenu = (fn) => {
         <h2 class="text-xl font-bold text-gray-800 mb-6">イベント一覧</h2>
         <div class="grid gap-4 md:grid-cols-2">
           <a
-            v-for="(data, key) in EVENTS_MANIFEST"
-            :key="key"
-            :href="`#/${key}`"
+            v-for="data in visibleEventList"
+            :key="data.key"
+            :href="`#/${data.key}`"
             class="block group"
           >
             <div
@@ -531,7 +545,22 @@ const withCloseMenu = (fn) => {
             </div>
           </a>
         </div>
-        <h2 class="text-xl font-bold text-gray-800 mb-6">注意事項</h2>
+        <button
+          v-if="hiddenEventCount > 0"
+          @click="showAllEvents = !showAllEvents"
+          class="mt-4 w-full flex items-center justify-center gap-1 py-2.5 rounded-xl border border-dashed border-gray-300 text-sm font-bold text-gray-500 hover:bg-white hover:text-indigo-600 hover:border-indigo-300 transition-colors"
+        >
+          <ChevronDown
+            class="w-4 h-4 transition-transform"
+            :class="showAllEvents ? 'rotate-180' : ''"
+          />
+          {{
+            showAllEvents
+              ? "過去のイベントを閉じる"
+              : `過去のイベントを表示（${hiddenEventCount}件）`
+          }}
+        </button>
+        <h2 class="text-xl font-bold text-gray-800 mt-10 mb-6">注意事項</h2>
         <div class="grid gap-4 md:grid-cols-1">
           このアプリは個人で作成されたものであり、イベントの主催者とは一切関係ありません。<br />
           ご自由にお使いいただけますが、掲載されているイベント情報が最新のものである保証はありません。<br />
