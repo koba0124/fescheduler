@@ -1650,6 +1650,7 @@ export default {
       endTime: "16:45",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 142,

@@ -1466,6 +1466,7 @@ export default {
       endTime: "13:15",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 121,
@@ -1586,6 +1587,7 @@ export default {
       endTime: "18:05",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 133,
