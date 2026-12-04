@@ -1,11 +1,20 @@
 <script setup lang="ts">
 // 落選した公演に対する「代わりに行ける回」の一覧
 import { computed, ref } from "vue";
-import { CircleCheck, Repeat, TriangleAlert } from "lucide-vue-next";
+import {
+  ChevronRight,
+  CircleCheck,
+  Repeat,
+  TriangleAlert,
+} from "lucide-vue-next";
+import { saveMode } from "../lib/schedule";
 import type { Alternative, AlternativeResult } from "../lib/useBattle";
 
 const props = defineProps<{ result: AlternativeResult }>();
 const emit = defineEmits<{ secure: [alt: Alternative] }>();
+
+// 別の日は決戦モードで開く（そのまま【結果を計画に反映】できるように）
+const openOtherDay = (eventId: string) => saveMode(eventId, "battle");
 
 // 候補は日ごとにまとめ、多い場合は最初の数件だけ出す
 const COLLAPSED_COUNT = 4;
@@ -30,15 +39,30 @@ const groups = computed(() => {
 
 <template>
   <div class="mt-3 rounded-lg bg-amber-50/70 border border-amber-200 p-3">
-    <div
-      v-if="result.resolvedBy"
-      class="flex items-center gap-1.5 text-sm font-bold text-emerald-700"
-    >
-      <CircleCheck class="w-4 h-4 flex-shrink-0" />
-      <span>
-        {{ result.resolvedBy.isOtherDay ? result.resolvedBy.dayLabel + "の" : "" }}
-        {{ result.resolvedBy.schedule.startTime }}〜の回を確保済み
-      </span>
+    <div v-if="result.resolvedBy">
+      <div class="flex items-center gap-1.5 text-sm font-bold text-emerald-700">
+        <CircleCheck class="w-4 h-4 flex-shrink-0" />
+        <span>
+          {{ result.resolvedBy.isOtherDay ? result.resolvedBy.dayLabel + "の" : "" }}
+          {{ result.resolvedBy.schedule.startTime }}〜の回を確保済み
+        </span>
+      </div>
+      <!-- 別の日の回は、その日の「決戦の記録」にだけ入る。計画にはその日で反映してもらう -->
+      <div
+        v-if="result.resolvedBy.isOtherDay"
+        class="mt-2 flex flex-wrap items-center justify-between gap-2"
+      >
+        <p class="text-[11px] text-gray-600">
+          {{ result.resolvedBy.dayLabel }}の計画には、{{ result.resolvedBy.dayLabel }}で【結果を計画に反映】すると入ります
+        </p>
+        <a
+          :href="`#/${result.resolvedBy.eventId}`"
+          @click="openOtherDay(result.resolvedBy.eventId)"
+          class="flex-shrink-0 inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-full bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm"
+        >
+          {{ result.resolvedBy.dayLabel }}を開く<ChevronRight class="w-3.5 h-3.5" />
+        </a>
+      </div>
     </div>
 
     <template v-else>

@@ -262,6 +262,7 @@ export default {
       color: "bg-yellow-100 border-yellow-300",
       fee: "4000",
       note: "公演開始時刻に1Fに集合",
+      soldOut: true,
     },
     {
       id: 2,
@@ -273,6 +274,7 @@ export default {
       color: "bg-yellow-100 border-yellow-300",
       fee: "4000",
       note: "公演開始時刻に1Fに集合",
+      soldOut: true,
     },
     {
       id: 3,
@@ -766,6 +768,7 @@ export default {
       endTime: "17:40",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2500",
+      soldOut: true,
     },
     {
       id: 51,
@@ -796,6 +799,7 @@ export default {
       endTime: "11:20",
       color: "bg-orange-100 border-orange-300",
       fee: "2000",
+      soldOut: true,
     },
     {
       id: 54,
@@ -806,6 +810,7 @@ export default {
       endTime: "13:20",
       color: "bg-orange-100 border-orange-300",
       fee: "2000",
+      soldOut: true,
     },
     {
       id: 55,
@@ -816,6 +821,7 @@ export default {
       endTime: "15:20",
       color: "bg-orange-100 border-orange-300",
       fee: "2000",
+      soldOut: true,
     },
     {
       id: 56,
@@ -846,6 +852,7 @@ export default {
       endTime: "11:10",
       color: "bg-purple-100 border-purple-300",
       fee: "3000",
+      soldOut: true,
     },
     {
       id: 59,
@@ -856,6 +863,7 @@ export default {
       endTime: "12:30",
       color: "bg-purple-100 border-purple-300",
       fee: "3000",
+      soldOut: true,
     },
     {
       id: 60,
@@ -866,6 +874,7 @@ export default {
       endTime: "13:50",
       color: "bg-purple-100 border-purple-300",
       fee: "3000",
+      soldOut: true,
     },
     {
       id: 61,
@@ -876,6 +885,7 @@ export default {
       endTime: "15:40",
       color: "bg-purple-100 border-purple-300",
       fee: "3000",
+      soldOut: true,
     },
     {
       id: 62,
@@ -1006,6 +1016,7 @@ export default {
       endTime: "16:00",
       color: "bg-sky-100 border-sky-300",
       fee: "2000",
+      soldOut: true,
     },
     {
       id: 75,
@@ -1026,6 +1037,7 @@ export default {
       endTime: "18:00",
       color: "bg-sky-100 border-sky-300",
       fee: "2000",
+      soldOut: true,
     },
     {
       id: 77,
@@ -1056,6 +1068,7 @@ export default {
       endTime: "11:35",
       color: "bg-rose-100 border-rose-300",
       fee: "3000",
+      soldOut: true,
     },
     {
       id: 80,
@@ -1066,6 +1079,7 @@ export default {
       endTime: "14:20",
       color: "bg-rose-100 border-rose-300",
       fee: "3000",
+      soldOut: true,
     },
     {
       id: 81,
@@ -1076,6 +1090,7 @@ export default {
       endTime: "17:05",
       color: "bg-rose-100 border-rose-300",
       fee: "3000",
+      soldOut: true,
     },
     {
       id: 82,
@@ -1086,6 +1101,7 @@ export default {
       endTime: "19:50",
       color: "bg-rose-100 border-rose-300",
       fee: "3000",
+      soldOut: true,
     },
     {
       id: 83,
@@ -1236,6 +1252,7 @@ export default {
       endTime: "15:20",
       color: "bg-fuchsia-100 border-fuchsia-300",
       fee: "2000",
+      soldOut: true,
     },
     {
       id: 98,
@@ -1286,6 +1303,7 @@ export default {
       endTime: "10:50",
       color: "bg-yellow-100 border-yellow-300",
       fee: "1500",
+      soldOut: true,
     },
     {
       id: 103,
@@ -1306,6 +1324,7 @@ export default {
       endTime: "12:50",
       color: "bg-yellow-100 border-yellow-300",
       fee: "1500",
+      soldOut: true,
     },
     {
       id: 105,
@@ -1316,6 +1335,7 @@ export default {
       endTime: "13:50",
       color: "bg-yellow-100 border-yellow-300",
       fee: "1500",
+      soldOut: true,
     },
     {
       id: 106,
@@ -1336,6 +1356,7 @@ export default {
       endTime: "16:20",
       color: "bg-yellow-100 border-yellow-300",
       fee: "1500",
+      soldOut: true,
     },
     {
       id: 108,
@@ -1346,6 +1367,7 @@ export default {
       endTime: "17:20",
       color: "bg-yellow-100 border-yellow-300",
       fee: "1500",
+      soldOut: true,
     },
     {
       id: 109,
@@ -1376,6 +1398,7 @@ export default {
       endTime: "10:15",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 112,
@@ -1396,6 +1419,7 @@ export default {
       endTime: "10:55",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 114,
@@ -1406,6 +1430,7 @@ export default {
       endTime: "11:15",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 115,
@@ -1416,6 +1441,7 @@ export default {
       endTime: "11:35",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 116,
@@ -1426,6 +1452,7 @@ export default {
       endTime: "11:55",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 117,
@@ -1436,6 +1463,7 @@ export default {
       endTime: "12:15",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 118,
@@ -1446,6 +1474,7 @@ export default {
       endTime: "12:35",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 119,
@@ -1456,6 +1485,7 @@ export default {
       endTime: "12:55",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 120,
@@ -1487,6 +1517,7 @@ export default {
       endTime: "13:55",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 123,
@@ -1497,6 +1528,7 @@ export default {
       endTime: "15:05",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 124,
@@ -1507,6 +1539,7 @@ export default {
       endTime: "15:25",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 125,
@@ -1517,6 +1550,7 @@ export default {
       endTime: "15:45",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 126,
@@ -1537,6 +1571,7 @@ export default {
       endTime: "16:25",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 128,
@@ -1547,6 +1582,7 @@ export default {
       endTime: "16:45",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 129,
@@ -1567,6 +1603,7 @@ export default {
       endTime: "17:25",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 131,
@@ -1577,6 +1614,7 @@ export default {
       endTime: "17:45",
       color: "bg-cyan-100 border-cyan-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 132,
@@ -1718,6 +1756,7 @@ export default {
       endTime: "20:00",
       color: "bg-teal-100 border-teal-300",
       fee: "1500",
+      soldOut: true,
     },
     {
       id: 146,
@@ -1728,6 +1767,7 @@ export default {
       endTime: "11:05",
       color: "bg-green-100 border-green-300",
       fee: "2500",
+      soldOut: true,
     },
     {
       id: 147,
@@ -1738,6 +1778,7 @@ export default {
       endTime: "12:25",
       color: "bg-green-100 border-green-300",
       fee: "2500",
+      soldOut: true,
     },
     {
       id: 148,
@@ -1748,6 +1789,7 @@ export default {
       endTime: "13:45",
       color: "bg-green-100 border-green-300",
       fee: "2500",
+      soldOut: true,
     },
     {
       id: 149,
@@ -1758,6 +1800,7 @@ export default {
       endTime: "15:00",
       color: "bg-green-100 border-green-300",
       fee: "2500",
+      soldOut: true,
     },
     {
       id: 150,
@@ -1768,6 +1811,7 @@ export default {
       endTime: "16:15",
       color: "bg-green-100 border-green-300",
       fee: "2500",
+      soldOut: true,
     },
     {
       id: 151,
@@ -1778,6 +1822,7 @@ export default {
       endTime: "17:30",
       color: "bg-green-100 border-green-300",
       fee: "2500",
+      soldOut: true,
     },
     {
       id: 152,
@@ -1798,6 +1843,7 @@ export default {
       endTime: "20:00",
       color: "bg-green-100 border-green-300",
       fee: "2500",
+      soldOut: true,
     },
     {
       id: 154,
@@ -1988,6 +2034,7 @@ export default {
       endTime: "10:30",
       color: "bg-blue-100 border-blue-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 173,
@@ -1998,6 +2045,7 @@ export default {
       endTime: "11:20",
       color: "bg-blue-100 border-blue-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 174,
@@ -2008,6 +2056,7 @@ export default {
       endTime: "12:10",
       color: "bg-blue-100 border-blue-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 175,
@@ -2028,6 +2077,7 @@ export default {
       endTime: "14:30",
       color: "bg-blue-100 border-blue-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 177,
@@ -2048,6 +2098,7 @@ export default {
       endTime: "16:10",
       color: "bg-blue-100 border-blue-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 179,
@@ -2058,6 +2109,7 @@ export default {
       endTime: "17:00",
       color: "bg-blue-100 border-blue-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 180,
@@ -2068,6 +2120,7 @@ export default {
       endTime: "17:50",
       color: "bg-blue-100 border-blue-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 181,
@@ -2238,6 +2291,7 @@ export default {
       endTime: "17:40",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2000",
+      soldOut: true,
     },
     {
       id: 198,
@@ -2368,6 +2422,7 @@ export default {
       endTime: "17:50",
       color: "bg-orange-100 border-orange-300",
       fee: "1500",
+      soldOut: true,
     },
     {
       id: 211,
@@ -2680,6 +2735,7 @@ export default {
       endTime: "11:00",
       color: "bg-rose-100 border-rose-300",
       fee: "2000",
+      soldOut: true,
     },
     {
       id: 242,
@@ -2690,6 +2746,7 @@ export default {
       endTime: "12:10",
       color: "bg-rose-100 border-rose-300",
       fee: "2000",
+      soldOut: true,
     },
     {
       id: 243,
@@ -2700,6 +2757,7 @@ export default {
       endTime: "13:20",
       color: "bg-rose-100 border-rose-300",
       fee: "2000",
+      soldOut: true,
     },
     {
       id: 244,
@@ -2710,6 +2768,7 @@ export default {
       endTime: "14:30",
       color: "bg-rose-100 border-rose-300",
       fee: "2000",
+      soldOut: true,
     },
     {
       id: 245,
@@ -2810,6 +2869,7 @@ export default {
       endTime: "10:40",
       color: "bg-fuchsia-100 border-fuchsia-300",
       fee: "1500",
+      soldOut: true,
     },
     {
       id: 255,
@@ -2830,6 +2890,7 @@ export default {
       endTime: "12:20",
       color: "bg-fuchsia-100 border-fuchsia-300",
       fee: "1500",
+      soldOut: true,
     },
     {
       id: 257,
@@ -2850,6 +2911,7 @@ export default {
       endTime: "14:50",
       color: "bg-fuchsia-100 border-fuchsia-300",
       fee: "1500",
+      soldOut: true,
     },
     {
       id: 259,
@@ -2870,6 +2932,7 @@ export default {
       endTime: "16:30",
       color: "bg-fuchsia-100 border-fuchsia-300",
       fee: "1500",
+      soldOut: true,
     },
     {
       id: 261,
@@ -2920,6 +2983,7 @@ export default {
       endTime: "10:50",
       color: "bg-yellow-100 border-yellow-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 266,
@@ -2980,6 +3044,7 @@ export default {
       endTime: "14:20",
       color: "bg-yellow-100 border-yellow-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 272,
@@ -2990,6 +3055,7 @@ export default {
       endTime: "14:50",
       color: "bg-yellow-100 border-yellow-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 273,
@@ -3010,6 +3076,7 @@ export default {
       endTime: "15:50",
       color: "bg-yellow-100 border-yellow-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 275,
@@ -3030,6 +3097,7 @@ export default {
       endTime: "17:20",
       color: "bg-yellow-100 border-yellow-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 277,
@@ -3040,6 +3108,7 @@ export default {
       endTime: "17:50",
       color: "bg-yellow-100 border-yellow-300",
       fee: "1000",
+      soldOut: true,
     },
     {
       id: 278,

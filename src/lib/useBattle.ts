@@ -40,7 +40,12 @@ export type Alternative = {
 
 export type AlternativeResult = {
   /** すでに別の回を確保済みなら、その回 */
-  resolvedBy: { dayLabel: string; isOtherDay: boolean; schedule: Schedule } | null;
+  resolvedBy: {
+    eventId: string;
+    dayLabel: string;
+    isOtherDay: boolean;
+    schedule: Schedule;
+  } | null;
   candidates: Alternative[];
 };
 
@@ -282,6 +287,7 @@ export function useBattle(options: {
       if (got) {
         return {
           resolvedBy: {
+            eventId: day.eventId,
             dayLabel: day.dayLabel,
             isOtherDay: day.isOtherDay,
             schedule: got,
