@@ -30,9 +30,11 @@ import {
   Hourglass,
   ClipboardCheck,
   Undo2,
+  Footprints,
+  Megaphone,
 } from "lucide-vue-next";
 import { useBattle } from "./lib/useBattle";
-import { isSoldOut } from "./lib/schedule";
+import { isSoldOut, findMoveWarnings } from "./lib/schedule";
 import BattleEventCard from "./components/BattleEventCard.vue";
 import BattleSummary from "./components/BattleSummary.vue";
 
@@ -434,6 +436,47 @@ const battleCellClass = (event) => {
     return "z-0 opacity-40 grayscale bg-gray-200 border-gray-300 cursor-pointer";
   if (isSoldOut(event)) return SOLD_OUT_CELL_CLASS;
   return "shadow-sm border-l-4 opacity-90 hover:opacity-100 hover:z-20 cursor-pointer";
+};
+
+// --- エリア間の移動の警告 ---
+// 計画モードでは計画、決戦モードでは「取れなかった」以外（確保＋未確定）の公演で、
+// 隣り合う公演が違うエリアにあり、移動の目安時間より間が短い組を探す
+const moveCheckEvents = computed(() =>
+  isBattleMode.value
+    ? battleEvents.value.filter((e) => statusOf(e.id) !== "failed")
+    : favoriteEvents.value,
+);
+const moveWarnings = computed(() =>
+  findMoveWarnings(moveCheckEvents.value, eventData.value),
+);
+// 前の公演のID → 警告（リストで、前の公演の下に出す）
+const moveWarningAfter = computed(
+  () => new Map(moveWarnings.value.map((w) => [w.from.id, w])),
+);
+// 次の公演のID → 警告（タイムテーブルで、次の公演のマスに印を出す）
+const moveWarningBefore = computed(
+  () => new Map(moveWarnings.value.map((w) => [w.to.id, w])),
+);
+const moveWarningText = (w) =>
+  `${w.fromArea}→${w.toArea}の移動：次の公演まで${w.gap}分（目安${w.need}分）`;
+
+// --- イベントのお知らせ ---
+// 閉じたら、同じ文面の間は出さない（文面が変わったらまた出す）
+const noticeKey = (id) => `fescheduler_notice_closed_${id}`;
+const noticeClosedText = ref(null);
+watch(
+  eventId,
+  (id) => (noticeClosedText.value = id ? localStorage.getItem(noticeKey(id)) : null),
+  { immediate: true },
+);
+const showNotice = computed(
+  () =>
+    !!eventData.value?.notice &&
+    noticeClosedText.value !== eventData.value.notice,
+);
+const closeNotice = () => {
+  localStorage.setItem(noticeKey(eventId.value), eventData.value.notice);
+  noticeClosedText.value = eventData.value.notice;
 };
 
 const sortedFavorites = computed(() => {
@@ -854,6 +897,22 @@ const withCloseMenu = (fn) => {
           </div>
         </header>
 
+        <!-- イベントごとのお知らせ（Events シートの notice） -->
+        <div
+          v-if="showNotice"
+          class="flex-none bg-amber-50 border-b border-amber-200 text-amber-900 text-xs sm:text-sm px-4 py-2 flex items-start gap-2 z-30"
+        >
+          <Megaphone class="w-4 h-4 flex-none mt-0.5 text-amber-600" />
+          <p class="flex-1 whitespace-pre-line">{{ eventData.notice }}</p>
+          <button
+            @click="closeNotice"
+            class="flex-none p-0.5 rounded hover:bg-amber-100 text-amber-700"
+            title="閉じる"
+          >
+            <X class="w-4 h-4" />
+          </button>
+        </div>
+
         <!-- スマホ用メニューモーダル -->
         <transition
           enter-active-class="transition duration-200 ease-out"
@@ -1135,9 +1194,8 @@ const withCloseMenu = (fn) => {
               </button>
             </div>
             <div v-else class="space-y-4">
+              <template v-for="event in battleEvents" :key="event.id">
               <BattleEventCard
-                v-for="event in battleEvents"
-                :key="event.id"
                 :event="event"
                 :stage-name="getStageName(event.stageId)"
                 :status="statusOf(event.id)"
@@ -1151,6 +1209,14 @@ const withCloseMenu = (fn) => {
                 @set-status="(s) => setStatus(event.id, s)"
                 @secure="secureAlternative"
               />
+              <div
+                v-if="moveWarningAfter.get(event.id)"
+                class="flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-100 border border-amber-300 rounded-lg px-3 py-2"
+              >
+                <Footprints class="w-4 h-4 flex-none" />
+                {{ moveWarningText(moveWarningAfter.get(event.id)) }}
+              </div>
+              </template>
             </div>
           </div>
 
@@ -1193,9 +1259,8 @@ const withCloseMenu = (fn) => {
             </div>
 
             <div v-else class="space-y-4">
+              <template v-for="event in sortedFavorites" :key="event.id">
               <div
-                v-for="event in sortedFavorites"
-                :key="event.id"
                 class="bg-white rounded-xl p-4 shadow-sm border-l-4 relative"
                 :class="event.color.replace('bg-', 'border-').split(' ')[0]"
               >
@@ -1259,6 +1324,14 @@ const withCloseMenu = (fn) => {
                   <Heart class="w-3.5 h-3.5 fill-current" />削除
                 </button>
               </div>
+              <div
+                v-if="moveWarningAfter.get(event.id)"
+                class="flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-100 border border-amber-300 rounded-lg px-3 py-2"
+              >
+                <Footprints class="w-4 h-4 flex-none" />
+                {{ moveWarningText(moveWarningAfter.get(event.id)) }}
+              </div>
+              </template>
             </div>
           </div>
         </div>
@@ -1467,12 +1540,21 @@ const withCloseMenu = (fn) => {
                           {{ event.artist }}
                         </div>
                         <div
-                          v-if="isSoldOut(event)"
-                          class="pointer-events-none"
+                          v-if="isSoldOut(event) || moveWarningBefore.get(event.id)"
+                          class="pointer-events-none flex flex-wrap gap-0.5"
                         >
                           <span
+                            v-if="isSoldOut(event)"
                             class="inline-block px-1 rounded bg-gray-600 text-white text-[9px] font-bold leading-4"
                             >売切</span
+                          >
+                          <!-- 前の公演から違うエリアへの移動が間に合わないかも -->
+                          <span
+                            v-if="moveWarningBefore.get(event.id)"
+                            class="inline-flex items-center gap-0.5 px-1 rounded bg-amber-500 text-white text-[9px] font-bold leading-4"
+                            ><Footprints class="w-2.5 h-2.5" />移動{{
+                              moveWarningBefore.get(event.id).gap
+                            }}分</span
                           >
                         </div>
                         <!-- 注記は計画モードのみ表示 -->

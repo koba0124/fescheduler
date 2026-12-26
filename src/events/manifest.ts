@@ -2,6 +2,16 @@
 // 重い本体データ（ステージ・タイムテーブル）は読み込まず、タイトル・フェス単位のまとまり・日目のみ保持する。
 // ★このファイルはスプレッドシートから自動生成されます。手動編集は次回の出力で上書きされるので注意。
 export const EVENTS_MANIFEST = {
+  "hoppingfeswest2027-day1": {
+    title: "HOPPING FES -WEST- 2027 1日目 (2027/1/23)",
+    festival: "hoppingfeswest2027",
+    day: 1,
+  },
+  "hoppingfeswest2027-day2": {
+    title: "HOPPING FES -WEST- 2027 2日目 (2027/1/24)",
+    festival: "hoppingfeswest2027",
+    day: 2,
+  },
   "tokyosaienfes3-day1": {
     title: "東京最宴祭3 1日目 (2026/12/12)",
     festival: "tokyosaienfes3",

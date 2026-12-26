@@ -4,6 +4,8 @@ export type Stage = {
   id: string;
   name: string;
   group?: string;
+  /** 建物のまとまり（例：「桜川」「北堀江」）。違うエリアへの移動に時間がかかる場合だけ入れる */
+  area?: string;
   allowMultiple?: string | boolean;
   allowOverlap?: string | boolean;
 };
@@ -38,6 +40,10 @@ export type EventData = {
   startHour?: number;
   endHour?: number;
   blockMargin?: number;
+  /** タイムテーブル画面の上に出すお知らせ（任意） */
+  notice?: string;
+  /** 違うエリア（Stage.area）の間の移動にかかる目安の分数（任意） */
+  moveMinutes?: number;
   stages: Stage[];
   schedules: Schedule[];
 };
@@ -83,6 +89,44 @@ export const isTimeConflict = (
   const bStart = timeToMinutes(b.startTime) - margin;
   const bEnd = timeToMinutes(b.endTime) + margin;
   return aStart < bEnd && aEnd > bStart;
+};
+
+export type MoveWarning = {
+  from: Schedule;
+  to: Schedule;
+  fromArea: string;
+  toArea: string;
+  /** 前の公演の終演から次の公演の開演までの分数 */
+  gap: number;
+  /** 移動にかかる目安の分数 */
+  need: number;
+};
+
+/**
+ * 時間順に並べて隣り合う公演のうち、違うエリアへの移動が間に合わない組を返す。
+ * area が空のステージ、moveMinutes が未設定のイベントでは何も返さない。
+ */
+export const findMoveWarnings = (
+  schedules: Schedule[],
+  data: Pick<EventData, "stages" | "moveMinutes"> | null | undefined,
+): MoveWarning[] => {
+  const need = Number(data?.moveMinutes) || 0;
+  if (!data || need <= 0) return [];
+  const areaOf = (s: Schedule) => findStage(data.stages, s.stageId)?.area || "";
+  const sorted = [...schedules].sort(
+    (a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime),
+  );
+  const result: MoveWarning[] = [];
+  for (let i = 0; i + 1 < sorted.length; i++) {
+    const from = sorted[i]!;
+    const to = sorted[i + 1]!;
+    const fromArea = areaOf(from);
+    const toArea = areaOf(to);
+    if (!fromArea || !toArea || fromArea === toArea) continue;
+    const gap = timeToMinutes(to.startTime) - timeToMinutes(from.endTime);
+    if (gap < need) result.push({ from, to, fromArea, toArea, gap, need });
+  }
+  return result;
 };
 
 // ---------- localStorage ----------

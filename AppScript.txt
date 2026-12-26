@@ -42,6 +42,11 @@ function exportToTypeScript() {
       startHour: row.startHour ? Number(row.startHour) : undefined,
       endHour: row.endHour ? Number(row.endHour) : undefined,
       blockMargin: row.blockMargin ? Number(row.blockMargin) : undefined,
+      // notice      … タイムテーブル画面の上に出すお知らせ（任意）
+      // moveMinutes … 違うエリア（Stages の area）の間の移動にかかる目安の分数（任意）。
+      //               隣り合う計画の間がこれより短いと「移動が間に合わないかも」と警告する
+      notice: row.notice || undefined,
+      moveMinutes: row.moveMinutes ? Number(row.moveMinutes) : undefined,
       stages: [],
       schedules: []
     };
@@ -64,6 +69,8 @@ function exportToTypeScript() {
         id: row.id,
         name: row.name,
         group: row.group,
+        // area … 建物のまとまり（例：桜川・北堀江）。移動に時間がかかるイベントだけ入れる（任意）
+        area: row.area || undefined,
         allowMultiple: row.allowMultiple,
         allowOverlap: row.allowOverlap
       });
