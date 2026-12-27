@@ -385,7 +385,6 @@ export default {
       endTime: "11:30",
       color: "bg-blue-100 border-blue-300",
       fee: "2500",
-      note: "グループチケット10000円",
     },
     {
       id: 29,
@@ -396,7 +395,6 @@ export default {
       endTime: "12:50",
       color: "bg-blue-100 border-blue-300",
       fee: "2500",
-      note: "グループチケット10000円",
     },
     {
       id: 30,
@@ -407,7 +405,6 @@ export default {
       endTime: "14:10",
       color: "bg-blue-100 border-blue-300",
       fee: "2500",
-      note: "グループチケット10000円",
     },
     {
       id: 31,
@@ -418,7 +415,6 @@ export default {
       endTime: "15:30",
       color: "bg-blue-100 border-blue-300",
       fee: "2500",
-      note: "グループチケット10000円",
     },
     {
       id: 32,
@@ -429,7 +425,6 @@ export default {
       endTime: "17:00",
       color: "bg-blue-100 border-blue-300",
       fee: "2500",
-      note: "グループチケット10000円",
     },
     {
       id: 33,
@@ -440,7 +435,6 @@ export default {
       endTime: "18:20",
       color: "bg-blue-100 border-blue-300",
       fee: "2500",
-      note: "グループチケット10000円",
     },
     {
       id: 34,
@@ -451,7 +445,6 @@ export default {
       endTime: "19:40",
       color: "bg-blue-100 border-blue-300",
       fee: "2500",
-      note: "グループチケット10000円",
     },
     {
       id: 35,
@@ -462,7 +455,6 @@ export default {
       endTime: "21:00",
       color: "bg-blue-100 border-blue-300",
       fee: "2500",
-      note: "グループチケット10000円",
     },
     {
       id: 36,
@@ -561,7 +553,7 @@ export default {
       endTime: "10:40",
       color: "bg-cyan-100 border-cyan-300",
       fee: "2500",
-      note: "グループチケット（4名）9,500円／一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
+      note: "一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
     },
     {
       id: 45,
@@ -572,7 +564,7 @@ export default {
       endTime: "11:40",
       color: "bg-cyan-100 border-cyan-300",
       fee: "2500",
-      note: "グループチケット（4名）9,500円／一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
+      note: "一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
     },
     {
       id: 46,
@@ -583,7 +575,7 @@ export default {
       endTime: "12:40",
       color: "bg-cyan-100 border-cyan-300",
       fee: "2500",
-      note: "グループチケット（4名）9,500円／一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
+      note: "一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
     },
     {
       id: 47,
@@ -594,7 +586,7 @@ export default {
       endTime: "13:40",
       color: "bg-cyan-100 border-cyan-300",
       fee: "2500",
-      note: "グループチケット（4名）9,500円／一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
+      note: "一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
     },
     {
       id: 48,
@@ -605,7 +597,7 @@ export default {
       endTime: "14:40",
       color: "bg-cyan-100 border-cyan-300",
       fee: "2500",
-      note: "グループチケット（4名）9,500円／一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
+      note: "一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
     },
     {
       id: 49,
@@ -616,7 +608,7 @@ export default {
       endTime: "15:40",
       color: "bg-cyan-100 border-cyan-300",
       fee: "2500",
-      note: "グループチケット（4名）9,500円／一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
+      note: "一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
     },
     {
       id: 50,
@@ -627,7 +619,7 @@ export default {
       endTime: "16:40",
       color: "bg-cyan-100 border-cyan-300",
       fee: "2500",
-      note: "グループチケット（4名）9,500円／一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
+      note: "一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
     },
     {
       id: 51,
@@ -638,7 +630,7 @@ export default {
       endTime: "17:40",
       color: "bg-cyan-100 border-cyan-300",
       fee: "2500",
-      note: "グループチケット（4名）9,500円／一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
+      note: "一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
     },
     {
       id: 52,
@@ -649,7 +641,7 @@ export default {
       endTime: "18:40",
       color: "bg-cyan-100 border-cyan-300",
       fee: "2500",
-      note: "グループチケット（4名）9,500円／一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
+      note: "一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
     },
     {
       id: 53,
@@ -660,7 +652,7 @@ export default {
       endTime: "19:40",
       color: "bg-cyan-100 border-cyan-300",
       fee: "2500",
-      note: "グループチケット（4名）9,500円／一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
+      note: "一部色の識別が必要な問題がございます。（スタッフにてサポートはいたします）",
     },
     {
       id: 54,
@@ -781,7 +773,6 @@ export default {
       endTime: "12:00",
       color: "bg-orange-100 border-orange-300",
       fee: "2500",
-      note: "グループチケット10,000円",
     },
     {
       id: 66,
@@ -792,7 +783,6 @@ export default {
       endTime: "13:10",
       color: "bg-orange-100 border-orange-300",
       fee: "2500",
-      note: "グループチケット10,000円",
     },
     {
       id: 67,
@@ -803,7 +793,6 @@ export default {
       endTime: "14:20",
       color: "bg-orange-100 border-orange-300",
       fee: "2500",
-      note: "グループチケット10,000円",
     },
     {
       id: 68,
@@ -814,7 +803,6 @@ export default {
       endTime: "15:30",
       color: "bg-orange-100 border-orange-300",
       fee: "2500",
-      note: "グループチケット10,000円",
     },
     {
       id: 69,
@@ -825,7 +813,6 @@ export default {
       endTime: "16:40",
       color: "bg-orange-100 border-orange-300",
       fee: "2500",
-      note: "グループチケット10,000円",
     },
     {
       id: 70,
@@ -836,7 +823,6 @@ export default {
       endTime: "17:50",
       color: "bg-orange-100 border-orange-300",
       fee: "2500",
-      note: "グループチケット10,000円",
     },
     {
       id: 71,
@@ -847,7 +833,6 @@ export default {
       endTime: "19:00",
       color: "bg-orange-100 border-orange-300",
       fee: "2500",
-      note: "グループチケット10,000円",
     },
     {
       id: 72,
@@ -858,7 +843,6 @@ export default {
       endTime: "20:10",
       color: "bg-orange-100 border-orange-300",
       fee: "2500",
-      note: "グループチケット10,000円",
     },
     {
       id: 73,
@@ -869,7 +853,6 @@ export default {
       endTime: "10:30",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 74,
@@ -880,7 +863,6 @@ export default {
       endTime: "11:10",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 75,
@@ -891,7 +873,6 @@ export default {
       endTime: "11:50",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 76,
@@ -902,7 +883,6 @@ export default {
       endTime: "12:30",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 77,
@@ -913,7 +893,6 @@ export default {
       endTime: "13:10",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 78,
@@ -924,7 +903,6 @@ export default {
       endTime: "13:50",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 79,
@@ -935,7 +913,6 @@ export default {
       endTime: "15:30",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 80,
@@ -946,7 +923,6 @@ export default {
       endTime: "16:10",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 81,
@@ -957,7 +933,6 @@ export default {
       endTime: "16:50",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 82,
@@ -968,7 +943,6 @@ export default {
       endTime: "17:30",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 83,
@@ -979,7 +953,6 @@ export default {
       endTime: "18:10",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 84,
@@ -990,7 +963,6 @@ export default {
       endTime: "18:50",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 85,
@@ -1001,7 +973,6 @@ export default {
       endTime: "19:30",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 86,
@@ -1012,7 +983,6 @@ export default {
       endTime: "20:10",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 87,
@@ -1023,7 +993,6 @@ export default {
       endTime: "20:50",
       color: "bg-emerald-100 border-emerald-300",
       fee: "2000",
-      note: "グループチケット 8,000円",
     },
     {
       id: 88,
@@ -1034,7 +1003,6 @@ export default {
       endTime: "11:15",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2700",
-      note: "グルチケは10000円",
     },
     {
       id: 89,
@@ -1045,7 +1013,6 @@ export default {
       endTime: "12:15",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2700",
-      note: "グルチケは10000円",
     },
     {
       id: 90,
@@ -1056,7 +1023,6 @@ export default {
       endTime: "13:15",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2700",
-      note: "グルチケは10000円",
     },
     {
       id: 91,
@@ -1067,7 +1033,6 @@ export default {
       endTime: "14:15",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2700",
-      note: "グルチケは10000円",
     },
     {
       id: 92,
@@ -1078,7 +1043,6 @@ export default {
       endTime: "15:15",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2700",
-      note: "グルチケは10000円",
     },
     {
       id: 93,
@@ -1089,7 +1053,6 @@ export default {
       endTime: "16:15",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2700",
-      note: "グルチケは10000円",
     },
     {
       id: 94,
@@ -1100,7 +1063,6 @@ export default {
       endTime: "17:15",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2700",
-      note: "グルチケは10000円",
     },
     {
       id: 95,
@@ -1111,7 +1073,6 @@ export default {
       endTime: "18:15",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2700",
-      note: "グルチケは10000円",
     },
     {
       id: 96,
@@ -1122,7 +1083,6 @@ export default {
       endTime: "19:15",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2700",
-      note: "グルチケは10000円",
     },
     {
       id: 97,
@@ -1133,7 +1093,6 @@ export default {
       endTime: "20:15",
       color: "bg-indigo-100 border-indigo-300",
       fee: "2700",
-      note: "グルチケは10000円",
     },
     {
       id: 98,
@@ -1144,7 +1103,6 @@ export default {
       endTime: "13:15",
       color: "bg-rose-100 border-rose-300",
       fee: "2500",
-      note: "グループチケット（4名）10,000円",
     },
     {
       id: 99,
@@ -1155,7 +1113,6 @@ export default {
       endTime: "15:25",
       color: "bg-rose-100 border-rose-300",
       fee: "2500",
-      note: "グループチケット（4名）10,000円",
     },
     {
       id: 100,
@@ -1166,7 +1123,6 @@ export default {
       endTime: "17:35",
       color: "bg-rose-100 border-rose-300",
       fee: "2500",
-      note: "グループチケット（4名）10,000円",
     },
     {
       id: 101,
@@ -1177,7 +1133,6 @@ export default {
       endTime: "19:45",
       color: "bg-rose-100 border-rose-300",
       fee: "2500",
-      note: "グループチケット（4名）10,000円",
     },
     {
       id: 102,
@@ -1188,7 +1143,6 @@ export default {
       endTime: "21:55",
       color: "bg-rose-100 border-rose-300",
       fee: "2500",
-      note: "グループチケット（4名）10,000円",
     },
     {
       id: 103,
@@ -1199,7 +1153,6 @@ export default {
       endTime: "10:50",
       color: "bg-lime-100 border-lime-300",
       fee: "2000",
-      note: "グループチケットx（4名）8,000円",
     },
     {
       id: 104,
@@ -1210,7 +1163,6 @@ export default {
       endTime: "12:00",
       color: "bg-lime-100 border-lime-300",
       fee: "2000",
-      note: "グループチケットx（4名）8,000円",
     },
     {
       id: 105,
@@ -1221,7 +1173,6 @@ export default {
       endTime: "13:10",
       color: "bg-lime-100 border-lime-300",
       fee: "2000",
-      note: "グループチケットx（4名）8,000円",
     },
     {
       id: 106,
@@ -1232,7 +1183,6 @@ export default {
       endTime: "14:20",
       color: "bg-lime-100 border-lime-300",
       fee: "2000",
-      note: "グループチケットx（4名）8,000円",
     },
     {
       id: 107,
@@ -1243,7 +1193,6 @@ export default {
       endTime: "15:30",
       color: "bg-lime-100 border-lime-300",
       fee: "2000",
-      note: "グループチケットx（4名）8,000円",
     },
     {
       id: 108,
@@ -1254,7 +1203,6 @@ export default {
       endTime: "16:40",
       color: "bg-lime-100 border-lime-300",
       fee: "2000",
-      note: "グループチケットx（4名）8,000円",
     },
     {
       id: 109,
@@ -1265,7 +1213,6 @@ export default {
       endTime: "17:50",
       color: "bg-lime-100 border-lime-300",
       fee: "2000",
-      note: "グループチケットx（4名）8,000円",
     },
     {
       id: 110,
@@ -1276,7 +1223,6 @@ export default {
       endTime: "19:00",
       color: "bg-lime-100 border-lime-300",
       fee: "2000",
-      note: "グループチケットx（4名）8,000円",
     },
     {
       id: 111,
@@ -1287,7 +1233,6 @@ export default {
       endTime: "20:10",
       color: "bg-lime-100 border-lime-300",
       fee: "2000",
-      note: "グループチケットx（4名）8,000円",
     },
   ],
 };
